@@ -1,0 +1,21 @@
+# NOTE: these are PINNED to a known-good combo. Do NOT loosen blindly:
+#   * PaddleOCR 3.x pulls in paddlex -> modelscope -> torch (heavy + breaks on
+#     Windows with a bad torch DLL). Stay on the 2.7.x line.
+#   * paddleocr 2.7.3 needs paddle 2.x; paddle 3.x triggers a oneDNN
+#     "fused_conv2d" inference crash. Pin paddlepaddle to 2.6.2.
+#   * paddle 2.6.x / opencv 4.6 are built against the numpy 1.x ABI -> numpy<2.
+
+# --- Core app ---
+streamlit>=1.32
+
+# --- PDF rendering (no external poppler binary needed, unlike pdf2image) ---
+PyMuPDF>=1.23
+
+# --- OCR (pinned: see note above) ---
+paddleocr==2.7.3
+paddlepaddle==2.6.2     # CPU build; use paddlepaddle-gpu if you have CUDA
+
+# --- Helpers ---
+numpy==1.26.4           # paddle 2.6 / opencv 4.6 need the numpy 1.x ABI
+pandas<3                # Streamlit requires pandas<3 (paddleocr may pull 3.x)
+Pillow>=10.0

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>/* __CSS__ */</style>
+</head>
+<body>
+  <div id="toolbar">
+    <button id="zoom-out"  title="Zoom out">&minus;</button>
+    <span id="zoom-label">100%</span>
+    <button id="zoom-in"   title="Zoom in">+</button>
+    <button id="zoom-reset" title="Reset zoom">&#8634;</button>
+    <span id="hint">Hover a word &middot; Ctrl+Wheel to zoom</span>
+  </div>
+
+  <div id="viewer"></div>
+  <div id="tooltip"></div>
+
+  <!-- OCR metadata injected by Python; the front-end NEVER calls OCR. -->
+  <script>window.OCR_DATA = /* __DATA__ */ {"pages": []};</script>
+  <script>/* __JS__ */</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Data / uploads / OCR cache
+data/
+*.pdf
+
+# OS
+Thumbs.db
+.DS_Store
